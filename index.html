@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EL MEJOR DPI PARA TU CELULAR</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    label, select, input, button {
+      display: block;
+      margin: 15px auto;
+      font-size: 18px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    select, input, button {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    select, input {
+      background-color: #222;
+      color: #fff;
+    }
+
+    button {
+      background-color: #444;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #666;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 16px;
+      color: #aaa;
+    }
+
+    .tiktok a {
+      color: #1DA1F2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .tiktok a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>EL MEJOR DPI PARA TU CELULAR</h1>
+
+    <label for="marca">Selecciona tu marca de celular:</label>
+    <select id="marca">
+      <option value=""></option>
+      <option value="Apple">iPhone</option>
+      <option value="Samsung">Samsung</option>
+      <option value="Xiaomi">Xiaomi</option>
+      <option value="Motorola">Motorola</option>
+      <option value="Realme">Realme</option>
+      <option value="Oppo">Oppo</option>
+      <option value="Infinix">Infinix</option>
+      <option value="Tecno">Tecno</option>
+      <option value="RedMagic">Red Magic</option>
+      <option value="Pixel">Google Pixel</option>
+      <option value="Huawei">Huawei</option>
+      <option value="OnePlus">Honor</option>
+      <option value="OnePlus">OnePlus</option>
+      <option value="OnePlus">Vivo</option>
+      <option value="OnePlus">ZTE</option>
+      <option value="OnePlus">Alcatel</option>
+    </select>
+
+    <label for="resolucion">¿Cuál es tu resolución? (Ej: 2172x1220)</label>
+    <input type="text" id="resolucion" placeholder="Ej: 2172x1220" />
+
+    <button onclick="calcularDPI()">Calcular DPI Ideal</button>
+    <div id="resultado"></div>
+
+    <div style="margin-top: 20px; text-align: center;">
+      <a href="https://play.google.com/store/apps/details?id=com.drhowdydoo.displayinfo" target="_blank"
+         style="color: #00bfff; text-decoration: underline; font-size: 16px; display: inline-block; max-width: 90%; line-height: 1.4;">
+        📱 ¿No sabes tu resolución?<br>Haz clic aquí para descargar una app que te la muestra
+      </a>
+    </div>
+
+    <footer>
+      <p>Creado por Noax</p>
+      <p class="tiktok">
+        TikTok: <a href="https://www.tiktok.com/@noax_ff" target="_blank">@noax_ff</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+  function redondearA0o5(numero) {
+    const resto = numero % 10;
+    if (resto < 3) return numero - resto;
+    else if (resto < 8) return numero - resto + 5;
+    else return numero - resto + 10;
+  }
+
+  function calcularDPI() {
+    const referenciaDPI = 590;
+    const referenciaAncho = 2172;
+    const referenciaAlto = 1220;
+    const referenciaTotal = referenciaAncho * referenciaAlto;
+
+    const marca = document.getElementById("marca").value;
+    let resolucion = document.getElementById("resolucion").value.trim();
+
+    resolucion = resolucion.replace(/[×\-\s/,]/g, 'x');
+
+    const resultado = document.getElementById("resultado");
+
+    if (marca === "" || resolucion === "") {
+      resultado.textContent = "Debes seleccionar la marca y escribir la resolución.";
+      return;
+    }
+
+    const partes = resolucion.split("x");
+    if (partes.length !== 2) {
+      resultado.textContent = "Por favor escribe la resolución correctamente (Ej: 2172x1220)";
+      return;
+    }
+
+    const ancho = parseInt(partes[0]);
+    const alto = parseInt(partes[1]);
+
+    if (isNaN(ancho) || isNaN(alto)) {
+      resultado.textContent = "La resolución debe ser en números (Ej: 2172x1220)";
+      return;
+    }
+
+    const total = ancho * alto;
+    let nuevoDPI;
+
+    if (marca === "Apple") {
+  // iPhone siempre rango 80-120
+  nuevoDPI = Math.round((referenciaTotal / total) * 100);
+
+  if (nuevoDPI < 80) nuevoDPI = 80;
+  if (nuevoDPI > 120) nuevoDPI = 120;
+}
+ else {
+      // Android
+      if (total < referenciaTotal) {
+        let diferencia = (referenciaTotal - total) / referenciaTotal;
+        nuevoDPI = referenciaDPI + Math.round(diferencia * 200);
+      } else if (total > referenciaTotal) {
+        let diferencia = (total - referenciaTotal) / referenciaTotal;
+        nuevoDPI = referenciaDPI - Math.round(diferencia * 200);
+      } else {
+        nuevoDPI = referenciaDPI;
+      }
+
+      if (nuevoDPI > 750) nuevoDPI = 750;
+      nuevoDPI = redondearA0o5(nuevoDPI);
+    }
+
+    let mensajeExtra = "";
+    if (total < referenciaTotal) {
+      mensajeExtra = "Este DPI es un poco alto ya que tienes una resolución muy baja. Puedes usar la GENERAL entre 110 a 180.";
+    } else {
+      mensajeExtra = "Tu resolución es un poco alta, por eso necesitas menos DPI. Puedes usar la GENERAL entre 60 a 150.";
+    }
+
+    resultado.innerHTML = `
+      <strong style="font-size: 22px; display: block; margin-bottom: 10px;">
+        DPI recomendado: ${nuevoDPI}
+      </strong>
+      <p style="line-height: 1.5; font-size: 17px; text-align: justify; max-width: 400px; margin: 0 auto;">
+        ${mensajeExtra}
+      </p>
+    `;
+  }
+</script>
+
+</body>
+</html>
+
+
+
+
+
